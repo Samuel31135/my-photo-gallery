@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简易智能相册</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h2>简易智能相册</h2>
+      <ul class="nav-menu">
+        <li><a href="#home">首页</a></li>
+        <li><a href="#gallery">照片分类</a></li>
+        <li><a href="#message">留言板</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 首页轮播区 -->
+  <section id="home" class="carousel-section">
+    <div class="carousel-container">
+      <div class="carousel">
+        <div class="carousel-item active">
+          <img src="https://picsum.photos/1200/500?random=1" alt="精选照片1">
+          <div class="carousel-caption">
+            <h3>精选照片一</h3>
+            <p>美丽的风景</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1200/500?random=2" alt="精选照片2">
+          <div class="carousel-caption">
+            <h3>精选照片二</h3>
+            <p>难忘的旅行</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1200/500?random=3" alt="精选照片3">
+          <h3>精选照片三</h3>
+          <p>生活的美好</p>
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1200/500?random=4" alt="精选照片4">
+          <div class="carousel-caption">
+            <h3>精选照片四</h3>
+            <p>自然之美</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1200/500?random=5" alt="精选照片5">
+          <div class="carousel-caption">
+            <h3>精选照片五</h3>
+            <p>城市风光</p>
+          </div>
+        </div>
+      </div>
+      <!-- 轮播控制按钮 -->
+      <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+      <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+      <!-- 轮播指示器 -->
+      <div class="carousel-indicators">
+        <span class="indicator active" onclick="currentSlide(1)"></span>
+        <span class="indicator" onclick="currentSlide(2)"></span>
+        <span class="indicator" onclick="currentSlide(3)"></span>
+        <span class="indicator" onclick="currentSlide(4)"></span>
+        <span class="indicator" onclick="currentSlide(5)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 照片展示区 -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <h2>照片分类</h2>
+      
+      <!-- 搜索框 -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="输入关键词查询照片...">
+        <button onclick="searchPhotos()">搜索</button>
+      </div>
+      
+      <!-- 分类标签 -->
+      <div class="category-filter">
+        <button class="category-btn active" data-category="all">全部</button>
+        <button class="category-btn" data-category="travel">旅行</button>
+        <button class="category-btn" data-category="life">生活</button>
+        <button class="category-btn" data-category="scenery">风景</button>
+      </div>
+      
+      <!-- 照片网格 -->
+      <div class="photo-grid" id="photoGrid">
+        <!-- 照片将通过JavaScript动态生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 照片预览模态框 -->
+  <div id="photoModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+    <div id="caption"></div>
+  </div>
+
+  <!-- 留言板 -->
+  <section id="message" class="message-section">
+    <div class="container">
+      <h2>留言板</h2>
+      
+      <!-- 留言表单 -->
+      <form class="message-form" id="messageForm">
+        <div class="form-group">
+          <label for="name">姓名 *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="messageContent">留言内容 * (至少5个字符)</label>
+          <textarea id="messageContent" name="messageContent" rows="4" required></textarea>
+        </div>
+        <button type="submit">提交留言</button>
+      </form>
+      
+      <!-- 留言列表 -->
+      <div class="message-list" id="messageList">
+        <h3>留言列表</h3>
+        <!-- 预设的模拟留言数据 -->
+        <div class="message-item">
+          <h4>张三</h4>
+          <p>这个相册网站真不错！照片很美。</p>
+          <small>2025-01-15</small>
+        </div>
+        <div class="message-item">
+          <h4>李四</h4>
+          <p>很喜欢你们的照片，特别是那些风景照。</p>
+          <small>2025-01-16</small>
+        </div>
+        <div class="message-item">
+          <h4>王五</h4>
+          <p>希望以后能看到更多精彩的摄影作品。</p>
+          <small>2025-01-17</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p>简易智能相册 © 2025 非商用</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
